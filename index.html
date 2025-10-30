@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Makakoh Interior Design Solutions</title>
+
+<style>
+  :root {
+    --brand: #004080;
+    --brand-dark: #003060;
+    --gold: #FFD700;
+    --page-bg: #f8f8f8;
+    --text-dark: #222;
+    --text-light: #fff;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Segoe UI", sans-serif;
+    background: var(--page-bg);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* Header */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255,255,255,0.95);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    z-index: 1000;
+    transition: 0.3s;
+    flex-wrap: wrap;
+  }
+
+  header.shrink {
+    padding: 8px 5%;
+    background: rgba(255,255,255,0.98);
+  }
+
+  header img {
+    height: 55px;
+    width: auto;
+    transition: height 0.3s;
+  }
+
+  header.shrink img {
+    height: 45px;
+  }
+
+  /* Navigation */
+  nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    transition: all 0.3s ease-in-out;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: var(--brand-dark);
+    font-weight: 600;
+    position: relative;
+    transition: 0.3s;
+    padding: 5px;
+  }
+
+  nav a::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+
+  nav a:hover::after,
+  nav a.active::after {
+    width: 100%;
+  }
+
+  /* WhatsApp link styling */
+  .contact-info {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: bold;
+  }
+
+  .contact-info a {
+    color: green;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .contact-info a:hover {
+    text-decoration: underline;
+  }
+
+  .whatsapp-icon {
+    width: 22px;
+    height: 22px;
+    vertical-align: middle;
+  }
+
+  /* Floating WhatsApp Button */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background-color: #25D366;
+    color: white;
+    border-radius: 50%;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    z-index: 2000;
+    transition: transform 0.3s ease;
+  }
+
+  .whatsapp-float:hover {
+    transform: scale(1.1);
+  }
+
+  .whatsapp-float img {
+    width: 30px;
+    height: 30px;
+  }
+
+  /* Hamburger Menu */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+  }
+
+  .hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--brand-dark);
+    border-radius: 2px;
+  }
+
+  /* Main Scroll Snap Container */
+  main {
+    margin-top: 90px;
+    scroll-snap-type: y mandatory;
+    overflow-y: scroll;
+    height: 100vh;
+  }
+
+  /* Section layout */
+  section {
+    min-height: 100vh;
+    padding: 80px 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    scroll-margin-top: 90px;
+    scroll-snap-align: start;
+  }
+
+  /* Home Splash Section */
+  .splash {
+    background: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+                url('home1.jpg') center/cover no-repeat;
+    color: white;
+    text-align: center;
+    animation: fadeBackground 20s infinite alternate;
+  }
+
+  @keyframes fadeBackground {
+    0% { background-image: url('diro.png'); }
+    33% { background-image: url('rest.png'); }
+    66% { background-image: url('well.png'); }
+    100% { background-image: url('meko.png'); }
+  }
+
+  .splash h2 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+  }
+
+  .splash p {
+    font-size: 1.2rem;
+  }
+
+  /* Image rows for sections */
+  .content-images {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 30px;
+  }
+
+  .content-images img {
+    width: 32%;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    transition: transform 0.3s;
+  }
+
+  .content-images img:hover {
+    transform: scale(1.05);
+  }
+
+  /* Adjust Contact Section Images */
+  #contact .content-images img {
+    width: 48%;
+    height: 270px;
+    object-fit: cover;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--brand-dark);
+    color: var(--text-light);
+    text-align: center;
+    padding: 25px 10%;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    header {
+      flex-wrap: wrap;
+    }
+
+    .hamburger {
+      display: flex;
+    }
+
+    nav {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      text-align: center;
+      background: var(--brand);
+      position: absolute;
+      top: 70px;
+      left: 0;
+      padding: 10px 0;
+      gap: 15px;
+    }
+
+    nav a {
+      color: white;
+    }
+
+    nav.show {
+      display: flex;
+    }
+
+    .content-images img {
+      width: 98%;
+      height: auto;
+    }
+
+    section {
+      padding: 60px 5%;
+    }
+
+    .splash h2 { font-size: 2rem; }
+  }
+</style>
+</head>
+
+<body>
+
+<header id="topnav">
+  <img src="malogo.png" alt="Makakoh Logo">
+
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <nav id="navMenu">
+    <a href="#home" class="active">Home</a>
+    <a href="#about">About</a>
+    <a href="#vision">Vision</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- ✅ WhatsApp Contact in Header -->
+  <div class="contact-info">
+    <span>Phone:</span>
+    <a href="https://wa.me/254722542677" target="_blank">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
+           alt="WhatsApp" class="whatsapp-icon" />
+      +254 722 542 677
+    </a>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="home" class="splash">
+    <h2>Makakoh Interior Design Solutions</h2>
+ <p><strong>MIDS</strong></p>
+    <p><strong>Transforming spaces with creativity and precision.</strong></p>
+    <p><strong>We offer specialized Interior Design services for Corporate, Retail, Hospitality, Bank Branches, Healthcare, and Residential sectors creating distinctive environments that enrich lives and deliver value.</strong></p>
+
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About Us</h2>
+     <p>Makakoh Interior Design Solutions is built on a foundation of creativity and professionalism. Our multidisciplinary team delivers tailored interior design solutions that bring spaces to life through innovation and functionality.</p>
+
+    <div class="content-images">
+      <img src="polo.png" alt="About image 1">
+      <img src="reru.png" alt="About image 2">
+      <img src="mach.png" alt="About image 3">
+    </div>
+<p>We are driven by the fact that well-thought-out interior design solutions should be a bridge to business opportunity and success.
+      We deliver world-class design solutions with innovative technology that enable a smooth and conducive environment that brings attractive beauty that promotes dignity to live, reduces operational complexities, and inspires trust. Our work goes beyond interior design; we are passionate about fostering sustainable economic growth, equipping enterprises with designs that open new markets and support long-term prosperity.</p>
+      <p>With every solution we deliver, we are guided by this vision: a future where interior designs are not merely changing our environment, but powerful enablers that transform how business is conducted.</p>
+
+  </section>
+
+  <!-- VISION -->
+  <section id="vision">
+    <h2>Our Vision</h2>
+     <p>To be Kenya’s most trusted and innovative interior design company, transforming every project into a masterpiece of beauty and practicality. <strong>Makakoh Interior Design Solutions</strong> is built on a foundation of creativity, precision, and professionalism. Our multidisciplinary team collaborates to deliver tailored design solutions that redefine interior spaces for both function and beauty.</p>
+
+
+    <div class="content-images">
+      <img src="mecho.png" alt="Vision image 1">
+      <img src="kwer.png" alt="Vision image 2">
+      <img src="lit.png" alt="Vision image 3">
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <h2>Our Services</h2>
+    <p>We specialise in interior design, space planning, renovations, and decorative consultation for both residential and commercial clients in the services that include: Partitioning and Dividers, Shower Cubicles, Renovations, Tiling, Wardrobes, Interior & Exterior Paints, Gypsum Partitions, Hospitality Interior Designs, Wall Finishes, Kitchen & Cabinets and Special Effects among others.</p>
+
+    <div class="content-images">
+      <img src="self.png" alt="Service image 1">
+      <img src="rum.png" alt="Service image 2">
+      <img src="ofis.png" alt="Service image 3">
+    </div>
+<br><p>Our work strives to enhance our sense of place, identity, and relationship to others and the physical spaces we inhabit, whether feral or human-made. Museums, markets, reindeer observatories, gyms, salons, offices, Kitchens, Pharmacies and dollhouses get the same focus and attention, bringing out the best in them.</p>
+ <p>We offer specialised Interior Design services for Corporate, Retail, Hospitality, Bank Branches, Healthcare, and Residential sectors, creating distinctive environments that not only enrich lives but also deliver economic returns. We bring creative excellence and precision into every space, ensuring function meets beauty through inspired interior environments.</p>
+</br>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Let’s make your space come alive. Reach out to us today!</p>
+    <p><strong>Locate Us:</strong> Ngong Road - Nairobi.<br>
+    <strong>Email:</strong> info@makakohidesigns.com<br>
+    <strong>Phone:</strong> +254 722 542 677 | +254 723 639 017</p>
+    <div class="content-images">
+      <img src="dres.png" alt="Contact image 3">
+      <img src="siro.png" alt="Contact image 1">
+      <img src="bath.png" alt="Contact image 2">
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2025 Makakoh Interior Design Solutions. All Rights Reserved.</p>
+</footer>
+
+<!-- ✅ Floating WhatsApp Chat Button -->
+<a href="https://wa.me/254722542677" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" />
+</a>
+
+<script>
+  // Header Shrink on Scroll
+  const header = document.getElementById('topnav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) header.classList.add('shrink');
+    else header.classList.remove('shrink');
+  });
+
+  // Scroll Spy for Navigation Highlight
+  const sections = document.querySelectorAll("section");
+  const navLinks = document.querySelectorAll("nav a");
+  window.addEventListener("scroll", () => {
+    let current = "";
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 120;
+      if (pageYOffset >= sectionTop) current = section.getAttribute("id");
+    });
+    navLinks.forEach(link => {
+      link.classList.remove("active");
+      if (link.getAttribute("href") === "#" + current) {
+        link.classList.add("active");
+      }
+    });
+  });
+
+  // Hamburger Menu Toggle
+  const hamburger = document.getElementById('hamburger');
+  const navMenu = document.getElementById('navMenu');
+  hamburger.addEventListener('click', () => {
+    navMenu.classList.toggle('show');
+  });
+</script>
+
+</body>
+</html>
